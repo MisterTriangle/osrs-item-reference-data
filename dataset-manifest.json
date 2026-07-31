@@ -1,0 +1,39 @@
+{
+  "$schema": "./schema/dataset-manifest.schema.json",
+  "dataset_id": "osrs-item-reference-data",
+  "title": "OSRS Item Reference Data",
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-07-31",
+  "generated_utc": "2026-07-31T21:59:27.891Z",
+  "validation_status": "PASS_WITH_DECLARED_EXCEPTIONS",
+  "description": "Neutral OSRS item identities, exact-ID mappings, regions, progression stages, custom rules-based rarity, skilling classifications, equipment bonuses, and weapon styles.",
+  "counts": {
+    "representative_items": 9158,
+    "exact_item_ids": 27569,
+    "exact_equipment_ids": 5703,
+    "representative_equipment_items": 2948,
+    "exact_weapon_ids": 1623,
+    "audited_skilling_items": 1272
+  },
+  "files": [
+    {"path": "osrs-item-records.csv", "format": "csv", "rows": 9158},
+    {"path": "osrs-item-records.json", "format": "json", "rows": 9158, "schema": "schema/osrs-item-records.schema.json"},
+    {"path": "osrs-item-id-map.csv", "format": "csv", "rows": 27569},
+    {"path": "osrs-item-id-map.json", "format": "json", "rows": 27569, "schema": "schema/osrs-item-id-map.schema.json"},
+    {"path": "osrs-equipment.csv", "format": "csv", "rows": 5703},
+    {"path": "osrs-equipment.json", "format": "json", "rows": 5703, "schema": "schema/osrs-equipment.schema.json"},
+    {"path": "osrs-skilling-items.csv", "format": "csv", "rows": 1272},
+    {"path": "osrs-skilling-items.json", "format": "json", "rows": 1272, "schema": "schema/osrs-skilling-items.schema.json"}
+  ],
+  "provenance": [
+    "Live OSRS cache",
+    "RuneLite public variation mappings and exact-ID item statistics",
+    "Old School RuneScape Wiki structured item, acquisition, equipment, and combat-style data",
+    "Custom documented derivation rules"
+  ],
+  "privacy": {
+    "player_data": false,
+    "credentials": false,
+    "telemetry": false
+  }
+}

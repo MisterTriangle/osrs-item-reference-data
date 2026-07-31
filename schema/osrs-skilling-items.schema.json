@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MisterTriangle/osrs-item-reference-data/raw/main/schema/osrs-skilling-items.schema.json",
+  "title": "OSRS Audited Skilling Item Records",
+  "type": "object",
+  "required": ["schema_version", "snapshot_date", "generated_utc", "row_definition", "sources", "records"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "snapshot_date": {"type": "string", "format": "date"},
+    "generated_utc": {"type": "string", "format": "date-time"},
+    "row_definition": {"type": "string"},
+    "sources": {"type": "object", "additionalProperties": {"type": "string"}},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["osrs_item_id", "name", "game_stage", "rules_based_rarity", "skills", "inclusion_reasons", "wiki_page", "acquisition_evidence"],
+        "properties": {
+          "osrs_item_id": {"type": "integer", "minimum": 0},
+          "name": {"type": "string"},
+          "game_stage": {"enum": ["Early Game", "Mid Game", "Late Game", "Endgame"]},
+          "rules_based_rarity": {"enum": ["COMMON", "UNCOMMON", "RARE", "EPIC", "MYTHIC", "LEGENDARY", "DIVINE"]},
+          "skills": {"type": "string"},
+          "inclusion_reasons": {"type": "string"},
+          "wiki_page": {"type": "string"},
+          "acquisition_evidence": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

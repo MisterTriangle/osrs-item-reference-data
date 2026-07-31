@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MisterTriangle/osrs-item-reference-data/raw/main/schema/osrs-item-id-map.schema.json",
+  "title": "OSRS Exact Item ID Map",
+  "type": "object",
+  "required": ["schema_version", "snapshot_date", "generated_utc", "row_definition", "sources", "records"],
+  "properties": {
+    "schema_version": {"type": "integer", "minimum": 1},
+    "snapshot_date": {"type": "string", "format": "date"},
+    "generated_utc": {"type": "string", "format": "date-time"},
+    "row_definition": {"type": "string"},
+    "sources": {"type": "object", "additionalProperties": {"type": "string"}},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["exact_osrs_item_id", "exact_osrs_item_name", "representative_osrs_item_id", "representative_item_name", "is_representative_item_id", "is_noted", "is_placeholder", "is_applied_ornament", "is_fullness_state", "mapping_method"],
+        "properties": {
+          "exact_osrs_item_id": {"type": "integer", "minimum": 0},
+          "exact_osrs_item_name": {"type": "string"},
+          "representative_osrs_item_id": {"type": "integer", "minimum": 0},
+          "representative_item_name": {"type": "string"},
+          "is_representative_item_id": {"type": "boolean"},
+          "is_noted": {"type": "boolean"},
+          "is_placeholder": {"type": "boolean"},
+          "is_applied_ornament": {"type": "boolean"},
+          "is_fullness_state": {"type": "boolean"},
+          "mapping_method": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

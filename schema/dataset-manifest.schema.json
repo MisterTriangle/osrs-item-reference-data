@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MisterTriangle/osrs-item-reference-data/raw/main/schema/dataset-manifest.schema.json",
+  "title": "OSRS Item Reference Dataset Manifest",
+  "type": "object",
+  "required": ["dataset_id", "title", "schema_version", "snapshot_date", "generated_utc", "validation_status", "counts", "files", "provenance", "privacy"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "dataset_id": {"const": "osrs-item-reference-data"},
+    "title": {"type": "string", "minLength": 1},
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "snapshot_date": {"type": "string", "format": "date"},
+    "generated_utc": {"type": "string", "format": "date-time"},
+    "validation_status": {"enum": ["PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "FAIL"]},
+    "description": {"type": "string"},
+    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "format", "rows"],
+        "properties": {
+          "path": {"type": "string"},
+          "format": {"enum": ["csv", "json"]},
+          "rows": {"type": "integer", "minimum": 0},
+          "schema": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "provenance": {"type": "array", "items": {"type": "string"}},
+    "privacy": {
+      "type": "object",
+      "required": ["player_data", "credentials", "telemetry"],
+      "properties": {
+        "player_data": {"const": false},
+        "credentials": {"const": false},
+        "telemetry": {"const": false}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
